@@ -10,6 +10,7 @@ from agents import (
     Runner,
     TResponseInputItem,
     function_tool,
+    handoff,
     input_guardrail,
     set_default_openai_api,
     set_default_openai_client,
@@ -232,7 +233,7 @@ breakfast_advisor = Agent(
         "Create a concise breakfast recommendation based on the user's preferences. "
         "Use Markdown format."
     ),
-    handoffs=[breakfast_price_checker_agent],
+    handoffs=[handoff(breakfast_price_checker_agent, nest_handoff_history=False)],
 )
 
 
@@ -354,7 +355,7 @@ breakfast_advisor_guarded = Agent(
         "Create a concise breakfast recommendation based on the user's preferences "
         "with calories and INR prices. Use Markdown format."
     ),
-    handoffs=[breakfast_price_checker_agent],
+    handoffs=[handoff(breakfast_price_checker_agent, nest_handoff_history=False)],
     input_guardrails=[food_topic_guardrail],
 )
 
