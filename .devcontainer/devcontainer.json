@@ -1,0 +1,16 @@
+{
+  "name": "Nutritionist AI",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "postCreateCommand": "pip install -r ai-agent-nutrition-bot/requirements.txt",
+  "postAttachCommand": "cd ai-agent-nutrition-bot/multi_agent_chatbot && chainlit run agentic_chatbot.py --headless --port 10000",
+  "forwardPorts": [10000],
+  "portsAttributes": {
+    "10000": { "label": "Nutrition chatbot", "onAutoForward": "openBrowser" }
+  },
+  "secrets": {
+    "GEMINI_API_KEY": { "description": "Your Google Gemini API key" },
+    "CHAINLIT_AUTH_SECRET": { "description": "Any long random string, 32+ characters" },
+    "CHAINLIT_USERNAME": { "description": "Login name for the chatbot" },
+    "CHAINLIT_PASSWORD": { "description": "Login password for the chatbot" }
+  }
+}
