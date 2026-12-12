@@ -10,6 +10,7 @@ dotenv.load_dotenv()
 
 from agents import InputGuardrailTripwireTriggered, Runner, SQLiteSession
 from nutrition_agent import exa_search_mcp, nutrition_agent
+from openai import RateLimitError
 from openai.types.responses import ResponseTextDeltaEvent
 
 # One SQLite file for all chats (ignored by git); sessions are keyed by id.
@@ -138,6 +139,15 @@ async def on_message(message: cl.Message):
             content=(
                 "I can only assist with food, nutrition, calorie, and healthy "
                 "breakfast planning questions. Please ask a food-related question!"
+            )
+        ).send()
+
+    except RateLimitError as exc:
+        print(f"[error] Rate limit: {exc}")
+        await cl.Message(
+            content=(
+                "⚠️ The AI model's usage limit has been reached. Wait a while and "
+                "try again, or switch to another model or API plan."
             )
         ).send()
 

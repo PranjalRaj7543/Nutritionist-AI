@@ -29,7 +29,7 @@ dotenv.load_dotenv()
 gemini_api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 if gemini_api_key:
     os.environ["OPENAI_DEFAULT_MODEL"] = (
-        os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
+        os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
     )
     set_default_openai_client(
         AsyncOpenAI(

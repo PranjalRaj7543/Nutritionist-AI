@@ -52,7 +52,7 @@ user message
    | Variable | Required | Notes |
    | --- | --- | --- |
    | `GEMINI_API_KEY` | one of the two | If set, the app runs on Google Gemini |
-   | `GEMINI_MODEL` | no | Defaults to `gemini-3.8-flash` |
+   | `GEMINI_MODEL` | no | Defaults to `gemini-3.5-flash-lite` |
    | `OPENAI_API_KEY` | one of the two | Used when `GEMINI_API_KEY` is empty |
    | `OPENAI_DEFAULT_MODEL` | no | Read by the Agents SDK; defaults to `gpt-5-nano` here |
    | `CHAINLIT_AUTH_SECRET` | yes | Generate with `chainlit create-secret` |
