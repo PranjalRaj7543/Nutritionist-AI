@@ -11,12 +11,36 @@ from agents import (
     TResponseInputItem,
     function_tool,
     input_guardrail,
+    set_default_openai_api,
+    set_default_openai_client,
+    set_tracing_disabled,
 )
 from agents.mcp import MCPServerStreamableHttp
+from openai import AsyncOpenAI
 from pydantic import BaseModel
 
 # Load environment variables from .env (used locally; Render injects env vars directly)
 dotenv.load_dotenv()
+
+# Optional: run on Google Gemini through its OpenAI-compatible endpoint.
+# This must happen before any Agent is created, because agents pick up their
+# default model settings when they are constructed.
+gemini_api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+if gemini_api_key:
+    os.environ["OPENAI_DEFAULT_MODEL"] = (
+        os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
+    )
+    set_default_openai_client(
+        AsyncOpenAI(
+            api_key=gemini_api_key,
+            base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        ),
+        use_for_tracing=False,
+    )
+    # Gemini supports Chat Completions, not OpenAI's Responses API.
+    set_default_openai_api("chat_completions")
+    # Traces are uploaded to OpenAI, which needs an OpenAI key.
+    set_tracing_disabled(True)
 
 # ==============================================================================
 # 1. RAG SETUP (ChromaDB Vector Database)
